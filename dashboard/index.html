@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Launch Radar — token-radar-01</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <h1 id="title">Launch Radar</h1>
+  <div class="meta" id="meta"></div>
+</header>
+<section class="kpis" id="kpis"></section>
+<div class="acct">
+  <div class="acct-h"><span>PROTOCOL ACCOUNTING</span><span class="mut" id="acct-note"></span></div>
+  <div class="bar" id="acct-bar"></div>
+  <div class="legend" id="acct-legend"></div>
+</div>
+<div class="verify" id="verify"></div>
+<section class="ev">
+  <div class="ev-h"><span>OUT-OF-SAMPLE EVIDENCE</span><span class="mut">a term is kept only if it lowers the held-out miss in both tests: leave-one-out, and walk-forward (tokens listed earlier price those listed later)</span></div>
+  <div class="ev-grid">
+    <div class="ev-col"><h3 id="ev-value-h">Value if a token launches — typical miss</h3><table id="ev-value"></table></div>
+    <div class="ev-col"><h3 id="ev-odds-h">Token odds — Brier score (share called right)</h3><table id="ev-odds"></table></div>
+    <div class="ev-col"><h3>Is the printed range honest?</h3><table id="ev-range"></table><p class="fit" id="fit-note"></p></div>
+  </div>
+</section>
+<section class="filters" id="filters">
+  <div class="chips" id="chips"><span class="count" id="count"></span></div>
+  <div class="frow">
+    <label>Deposit <b id="dep-v"></b><input type="range" id="dep" min="100" max="10000" step="50" value="1000"></label>
+    <label>Drop share <b id="share-v"></b><input type="range" id="share" min="1" max="20" step="1" value="7"></label>
+    <label>Horizon <b id="hor-v"></b><input type="range" id="hor" min="4" max="52" step="1" value="12"></label>
+    <input type="search" id="q" placeholder="Search name / chain" aria-label="Search">
+    <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+    <select id="chain" aria-label="Chain"><option value="">All chains</option></select>
+    <button id="reset" type="button">Reset</button>
+    <button id="csv" type="button">CSV</button>
+    <button id="json" type="button">JSON</button>
+  </div>
+</section>
+<table class="board" id="board">
+  <thead><tr>
+    <th class="c">#</th><th>PROTOCOL</th><th class="r">TVL</th><th class="r">7D</th>
+    <th class="r">AGE</th><th>TOKEN ODDS</th><th class="r">IF IT LAUNCHES</th>
+    <th class="r">IMPLIED · P25–P75</th><th>VERDICT · NET</th><th class="r">NET/HOUR</th><th>PLAN</th>
+  </tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<section class="rails">
+  <div class="rail"><h3>Does it hold on tokens it never saw?</h3><p id="rail-hold"></p></div>
+  <div class="rail"><h3>How a row is priced</h3><p id="rail-price"></p></div>
+  <div class="rail"><h3>Size curve</h3><p id="rail-size"></p></div>
+</section>
+<section class="live">
+  <h3>TOKEN TRADES — PRICED COMP, NEVER MIXED INTO THE BOARD</h3>
+  <table id="live-tbl"></table>
+  <p class="mut small">Live-token rows are the peers the value model is fitted on. They record a token; board rows record no token. A board protocol is never valued from its own token, because it has none.</p>
+</section>
+<footer class="mut small">All 758 snapshot protocols are accounted for above. Implied value is this entry's own claim, fitted on the snapshot and tested held-out twice — not a promise a token launches.</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
